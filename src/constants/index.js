@@ -19,11 +19,9 @@ export const stats = [
 ];
 
 export const contact = {
-  phone: "+91 83746 20940",
-  phoneHref: "tel:+918374620940",
-  email: "masthanp.2k@gmail.com",
+  email: "reach.pathan01@gmail.com",
   emailHref:
-    "mailto:masthanp.2k@gmail.com?subject=Audition%20Inquiry%20—%20Pathan%20Mastan%20Khan",
+    "mailto:reach.pathan01@gmail.com?subject=Audition%20Inquiry%20—%20Pathan%20Mastan%20Khan",
   location: "Hyderabad, Telangana, India",
 };
 
