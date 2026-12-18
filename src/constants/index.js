@@ -8,7 +8,7 @@ export const navLinks = [
 export const profile = {
   name: "Pathan MK",
   heroName: "PATHAN",
-  tagline: "Represented for film · television",
+  tagline: "Represented for film",
 };
 
 export const stats = [
