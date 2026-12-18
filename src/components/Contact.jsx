@@ -41,7 +41,7 @@ const ContactSection = () => {
         href={contact.emailHref}
         className="inline-block font-mono text-[13px] uppercase tracking-[0.08em] bg-gold text-primary font-bold px-7 py-3.5 hover:bg-white-100 transition-colors"
       >
-        Email to Book an Audition
+       Draft a Mail
       </motion.a>
     </div>
   );
