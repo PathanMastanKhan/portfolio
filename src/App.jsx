@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Navbar, Hero, Stats, Gallery, Contact, Footer } from "./components";
+import { Navbar, Hero, Stats, Gallery, CostumeGallery, Contact, Projects, Footer } from "./components";
 
 const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
 
@@ -16,7 +16,9 @@ const App = () => {
       </div>
       <Stats />
       <Gallery />
+      <CostumeGallery />
       <div className="relative z-0">
+        <Projects />
         <Contact />
         <Footer />
       </div>
