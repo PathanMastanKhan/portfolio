@@ -10,23 +10,23 @@ const StatsSection = () => {
     <>
       <motion.div variants={textVariant()} className="text-center">
         <p className={styles.sectionSubText}>Production Notes — Talent Data</p>
-        <h2 className={styles.sectionHeadText}>Stats</h2>
+        <h2 className="text-white-100 font-display sm:text-[36px] text-[28px] tracking-wide">Stats</h2>
       </motion.div>
 
-      <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-line border border-line">
+      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-line border border-line">
         {stats.map((stat, i) => (
           <motion.div
             key={stat.label}
             variants={fadeIn("up", "spring", i * 0.15, 0.6)}
-            className="bg-primary p-7 flex flex-col gap-2"
+            className="bg-primary px-5 py-4 flex flex-col gap-1"
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">
               {stat.label}
             </span>
-            <span className="text-white-100 font-semibold text-[18px]">
+            <span className="text-white-100 font-semibold text-[15px]">
               {stat.value}{" "}
               {stat.alt && (
-                <span className="font-mono font-normal text-secondary text-[14px]">
+                <span className="font-mono font-normal text-secondary text-[12px]">
                   / {stat.alt}
                 </span>
               )}
