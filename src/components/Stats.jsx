@@ -18,7 +18,7 @@ const StatsSection = () => {
           <motion.div
             key={stat.label}
             variants={fadeIn("up", "spring", i * 0.15, 0.6)}
-            className="bg-primary px-5 py-4 flex flex-col gap-1"
+            className="bg-primary px-5 py-4 flex flex-col gap-1 items-center text-center"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gold">
               {stat.label}
