@@ -1,47 +1,7 @@
 import { useEffect, useState } from "react";
-import { CONFIG, hasSharedStore } from "../config";
+import { CONFIG } from "../config";
+import { loadKey, saveKey } from "../utils/store";
 
-const LOCAL_KEY = "pmk_gallery_local_fallback";
-
-async function fetchPhotos() {
-  if (hasSharedStore()) {
-    try {
-      const res = await fetch(
-        `https://api.jsonbin.io/v3/b/${CONFIG.JSONBIN_BIN_ID}/latest`,
-        { headers: { "X-Master-Key": CONFIG.JSONBIN_API_KEY } }
-      );
-      if (!res.ok) throw new Error(`JSONBin load returned ${res.status}`);
-      const data = await res.json();
-      return data?.record?.photos || [];
-    } catch (e) {
-      console.warn("JSONBin load failed, falling back to local storage.", e);
-    }
-  }
-  return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
-}
-
-async function persistPhotos(photos) {
-  if (hasSharedStore()) {
-    try {
-      const res = await fetch(`https://api.jsonbin.io/v3/b/${CONFIG.JSONBIN_BIN_ID}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Master-Key": CONFIG.JSONBIN_API_KEY,
-        },
-        body: JSON.stringify({ photos }),
-      });
-      if (!res.ok) throw new Error(`JSONBin save returned ${res.status}`);
-      return { ok: true };
-    } catch (e) {
-      console.warn("JSONBin save failed, saving locally instead.", e);
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(photos));
-      return { ok: false, error: e.message || String(e) };
-    }
-  }
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(photos));
-  return { ok: true };
-}
 
 async function uploadToCloudinary(file) {
   const form = new FormData();
@@ -57,7 +17,13 @@ async function uploadToCloudinary(file) {
   return data.secure_url;
 }
 
-export function useGallery() {
+// storeKey "photos" = normal pics (original), "costumePhotos" = costume pics.
+export function useGallery(storeKey = "photos") {
+  const LOCAL_KEY =
+    storeKey === "photos" ? "pmk_gallery_local_fallback" : `pmk_gallery_local_${storeKey}`;
+  const fetchPhotos = () => loadKey(storeKey, [], LOCAL_KEY);
+  const persistPhotos = (list) => saveKey(storeKey, list, LOCAL_KEY);
+
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState("");
