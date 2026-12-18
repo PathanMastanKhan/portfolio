@@ -13,7 +13,7 @@ export const profile = {
 
 export const stats = [
   { label: "Name", value: "Pathan Mastan Khan" },
-  { label: "Height", value: "5'8\"", alt: "173 cm" },
+  { label: "Height", value: "5'7\"", alt: "173 cm" },
   { label: "Weight", value: "154 lbs", alt: "70 kg" },
   { label: "Based In", value: "Hyderabad" },
 ];
