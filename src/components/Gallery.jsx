@@ -12,7 +12,7 @@ import Lightbox from "./Lightbox";
 
 const PREVIEW_COUNT = 4;
 
-const makeGallery = ({ storeKey, sectionId, heading, blurb, uploadLabel, altLabel }) => () => {
+const makeGallery = ({ storeKey, sectionId, heading, uploadLabel, altLabel }) => () => {
   const { isAdmin } = useAdmin();
   const { photos, uploadFiles, deletePhoto, status } = useGallery(storeKey);
   const [uploading, setUploading] = useState(false);
@@ -51,10 +51,10 @@ const makeGallery = ({ storeKey, sectionId, heading, blurb, uploadLabel, altLabe
   const renderThumb = (p, i, big = false) => (
     <div
       key={p.url + i}
-      className={`relative ${big ? "w-[104px] h-[130px]" : "w-[84px] h-[105px]"} bg-tertiary overflow-hidden cursor-pointer group`}
+      className={`relative ${big ? "w-[130px] h-[163px]" : "w-[160px] h-[200px]"} bg-tertiary overflow-hidden cursor-pointer group`}
       onClick={() => setLightboxIndex(i)}
     >
-      <span className="absolute top-1 left-1 font-mono text-[8px] tracking-[0.08em] text-gold bg-primary/70 px-1 py-px z-[1]">
+      <span className="absolute top-1 left-1 font-mono text-[10px] tracking-[0.08em] text-gold bg-primary/70 px-1 py-px z-[1]">
         {String(i + 1).padStart(2, "0")}
       </span>
       <img
@@ -71,7 +71,7 @@ const makeGallery = ({ storeKey, sectionId, heading, blurb, uploadLabel, altLabe
           }}
           aria-label={`Delete photo ${i + 1}`}
           title="Delete photo"
-          className="absolute top-1 right-1 w-5 h-5 rounded-full bg-primary/80 border border-line text-white-100 text-[13px] leading-none flex items-center justify-center hover:bg-velvet hover:border-velvet transition-colors z-[1]"
+          className="absolute top-1 right-1 w-6 h-6 rounded-full bg-primary/80 border border-line text-white-100 text-[15px] leading-none flex items-center justify-center hover:bg-velvet hover:border-velvet transition-colors z-[1]"
         >
           ×
         </button>
@@ -84,7 +84,6 @@ const makeGallery = ({ storeKey, sectionId, heading, blurb, uploadLabel, altLabe
       <motion.div variants={textVariant()} className="text-center">
         <p className={styles.sectionSubText}>Portfolio</p>
         <h2 className={styles.sectionHeadText}>{heading}</h2>
-        <p className="text-secondary max-w-[52ch] mx-auto mt-3">{blurb}</p>
       </motion.div>
 
       <motion.div
@@ -202,7 +201,6 @@ const makeGallery = ({ storeKey, sectionId, heading, blurb, uploadLabel, altLabe
 const GallerySection = makeGallery({
   storeKey: "photos",
   heading: "Images",
-  blurb: "Everyday looks — headshots, full-body shots, and lookbook images. Click any photo to view it full size.",
   uploadLabel: "+ Upload New Photo(s)",
   altLabel: "Portfolio photo",
 });
@@ -210,7 +208,6 @@ const GallerySection = makeGallery({
 const CostumeSection = makeGallery({
   storeKey: "costumePhotos",
   heading: "Costume Pics",
-  blurb: "Looks from the sets — period, character and costume photos. Click any photo to view it full size.",
   uploadLabel: "+ Upload Costume Pic(s)",
   altLabel: "Costume photo",
 });
