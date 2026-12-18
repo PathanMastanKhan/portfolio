@@ -22,14 +22,6 @@ const ContactSection = () => {
       >
         <div className="flex justify-between items-center flex-wrap gap-2 py-4 px-6 border-b border-line">
           <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
-            Phone
-          </span>
-          <a href={contact.phoneHref} className="font-semibold text-white-100 hover:text-gold transition-colors">
-            {contact.phone}
-          </a>
-        </div>
-        <div className="flex justify-between items-center flex-wrap gap-2 py-4 px-6 border-b border-line">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
             Email
           </span>
           <a href={contact.emailHref} className="font-semibold text-white-100 hover:text-gold transition-colors">
