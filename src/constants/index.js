@@ -1,6 +1,8 @@
 export const navLinks = [
   { id: "stats", title: "Stats" },
   { id: "gallery", title: "Gallery" },
+  { id: "costumes", title: "Costumes" },
+  { id: "projects", title: "Projects" },
 ];
 
 export const profile = {
@@ -24,3 +26,14 @@ export const contact = {
     "mailto:masthanp.2k@gmail.com?subject=Audition%20Inquiry%20—%20Pathan%20Mastan%20Khan",
   location: "Hyderabad, Telangana, India",
 };
+
+// Credit types offered in the admin form (you can also type your own).
+export const creditTypes = [
+  "Feature Film",
+  "Short Film",
+  "Web Series",
+  "Television",
+  "Commercial",
+  "Music Video",
+  "Theatre",
+];
