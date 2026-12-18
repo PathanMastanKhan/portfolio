@@ -67,7 +67,7 @@ const Navbar = () => {
             <img
               src={toggle ? close : menu}
               alt="menu"
-              className="w-[26px] h-[26px] object-contain invert"
+              className="w-[26px] h-[26px] object-contain"
               onClick={() => setToggle(!toggle)}
             />
 
