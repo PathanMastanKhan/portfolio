@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo, useRef } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Preload } from "@react-three/drei";
 import * as THREE from "three";
@@ -33,7 +33,23 @@ function useStripeTexture() {
   }, []);
 }
 
-const Slate = () => {
+/* True on phones / touch screens. There the board is smaller and drag-to-rotate
+   is switched off, so a swipe scrolls the page instead of spinning the clapper. */
+function useIsMobile() {
+  const query = "(max-width: 767px), (pointer: coarse)";
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = () => setIsMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return isMobile;
+}
+
+const Slate = ({ isMobile }) => {
   const clapRef = useRef();
   const groupRef = useRef();
   const stripeTexture = useStripeTexture();
@@ -57,7 +73,7 @@ const Slate = () => {
   });
 
   return (
-    <group ref={groupRef} rotation={[0.08, -0.12, 0]} position={[0, 0.25, 0]}>
+    <group ref={groupRef} rotation={[0.08, -0.12, 0]} position={[0, isMobile ? -2.3 : 0.25, 0]}>
       {/* base board */}
       <mesh position={[0, -0.6, 0]}>
         <boxGeometry args={[3.2, 2, 0.15]} />
@@ -91,29 +107,34 @@ const Slate = () => {
 };
 
 const ClapperCanvas = () => {
+  const isMobile = useIsMobile();
+
   return (
     <Canvas
+      key={isMobile ? "mobile" : "desktop"}
       frameloop="always"
       dpr={[1, 1]}
-      camera={{ position: [0.4, 0.4, 9.5], fov: 26 }}
+      camera={{ position: [0.4, 0.4, isMobile ? 22 : 9.5], fov: 26 }}
       gl={{ powerPreference: "high-performance", antialias: true }}
+      style={{ touchAction: isMobile ? "pan-y" : "none" }}
     >
       <Suspense fallback={null}>
         <hemisphereLight intensity={0.4} groundColor="black" />
         <directionalLight position={[-5, 8, 5]} intensity={1.1} />
         <pointLight intensity={0.5} position={[3, 2, 3]} color="#C89B3C" />
 
-        <Slate />
+        <Slate isMobile={isMobile} />
 
-        {/* Drag to spin the board around 360° in any direction.
-            Only viewing angle changes here — the clap animation inside
-            Slate keeps running exactly as before, untouched. */}
-        <OrbitControls
-          enableZoom={false}
-          enablePan={false}
-          rotateSpeed={0.6}
-          autoRotate={false}
-        />
+        {/* Desktop only: drag to spin the board around 360°.
+            Not used on phones, so swiping scrolls the page normally. */}
+        {!isMobile && (
+          <OrbitControls
+            enableZoom={false}
+            enablePan={false}
+            rotateSpeed={0.6}
+            autoRotate={false}
+          />
+        )}
       </Suspense>
       <Preload all />
     </Canvas>
